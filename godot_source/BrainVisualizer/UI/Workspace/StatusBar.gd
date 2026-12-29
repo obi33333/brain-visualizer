@@ -55,6 +55,7 @@ func _init() -> void:
 	_burst_rate.name = "BurstRate"
 	_burst_rate.number_decimal_places = 2
 	_burst_rate.min_value = 0.1 # FEAGI finishes a pause before it takes another rate: 100 seconds at 0.01 Hz
+	_burst_rate.has_to_be_positive = true
 	_burst_rate.max_value = 1000.0 # above it BV loses FEAGI
 	_burst_rate.tooltip_text = RATE_FIELD_TOOLTIP
 	row.add_child(_burst_rate)

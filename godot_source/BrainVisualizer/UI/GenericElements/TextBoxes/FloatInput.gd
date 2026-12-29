@@ -14,6 +14,7 @@ signal float_confirmed(new_float: float)
 @export var initial_float: float = 0
 @export var max_value: float = 9999999999.0
 @export var min_value: float = -9999999999.0
+@export var has_to_be_positive: bool = false ## 0 and less are refused, not raised to min_value
 @export var number_decimal_places: int = 3 ## 0: only whole numbers, others are rounded
 
 var current_float: float:
@@ -33,6 +34,8 @@ func set_float(val: float) -> void: # used for signals
 func _set_input_text_valid(input_text: String) -> String:
 	if input_text.is_valid_float():
 		var full_float: float = input_text.to_float()
+		if has_to_be_positive and full_float <= 0.0:
+			return ""
 		full_float = clampf(full_float, min_value, max_value)
 		if number_decimal_places == 0:
 			return str(roundi(full_float))
@@ -40,6 +43,8 @@ func _set_input_text_valid(input_text: String) -> String:
 	return ""
 
 func _note_for(typed: String, used: String) -> String:
+	if has_to_be_positive and typed.is_valid_float() and typed.to_float() <= 0.0:
+		return "This has to be above 0. The old value stays."
 	if used == "":
 		return "\"%s\" is not a number. The old value stays." % typed.left(20)
 	if typed.to_float() < min_value or typed.to_float() > max_value:
